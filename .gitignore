@@ -1,0 +1,10 @@
+.azure/
+**/bin/
+**/obj/
+**/node_modules/
+**/dist/
+**/wwwroot/
+*.user
+.DS_Store
+/infra/**/validation-*.bicepparam
+/infra/**/validation-*.snapshot.json

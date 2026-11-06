@@ -1,0 +1,12 @@
+name: foundry-showcase
+infra:
+  provider: bicep
+  path: infra
+services:
+  web:
+    project: .
+    language: docker
+    host: containerapp
+    docker:
+      path: Dockerfile
+      remoteBuild: true
