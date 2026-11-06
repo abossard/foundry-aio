@@ -6,7 +6,7 @@ import { ACCESS_KEY_STORAGE, ACCESS_NEEDED_EVENT, request } from './api';
 import { groupCapabilities, reportIds } from './capabilities';
 import type { Capability } from './capabilities';
 import { Chat } from './Chat';
-import { Evaluation, HostedTracing, IdentityRoutine } from './Reports';
+import { Evaluation, HostedTracing } from './Reports';
 
 const SELECTED_KEY = 'foundry.selected-capability';
 
@@ -16,7 +16,6 @@ function Workspace({ capability }: { capability?: Capability }) {
   }
   if (capability.id === 'batch-evaluation') return <Evaluation capability={capability} />;
   if (capability.id === 'hosted-tracing') return <HostedTracing capability={capability} />;
-  if (capability.id === 'identity-routine') return <IdentityRoutine capability={capability} />;
   return <Chat capability={capability} />;
 }
 

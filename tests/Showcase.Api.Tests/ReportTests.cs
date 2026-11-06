@@ -58,35 +58,6 @@ public sealed class ReportTests
     }
 
     [Theory]
-    [InlineData("completed", "completed", true)]
-    [InlineData("queued", "completed", false)]
-    [InlineData("failed", "completed", false)]
-    [InlineData("completed", "in_progress", false)]
-    [InlineData(null, null, false)]
-    public void RoutineReportNeedsCompletedRunAndReply(string? runPhase, string? replyStatus, bool ready)
-    {
-        var definition = RoutineService.Definition("showcase-prompt", "conv_1", new(2026, 11, 5, 10, 0, 0, TimeSpan.FromHours(1)));
-        var runs = new JsonObject
-        {
-            ["data"] = runPhase is null ? new JsonArray() : new JsonArray(new JsonObject
-            {
-                ["id"] = "run_1", ["phase"] = runPhase, ["response_id"] = "resp_1"
-            })
-        };
-        var items = JsonNode.Parse($$"""
-            {"data":{{(replyStatus is null ? "[]" : $$"""
-                [{"type":"message","role":"assistant","status":"{{replyStatus}}","content":[{"type":"output_text","text":"Ran."}]}]
-                """)}}}
-            """)!.AsObject();
-        var report = RoutineService.ParseReport(definition, runs, items, "3");
-        Assert.Equal(ready, report is not null);
-        if (report is null) return;
-        Assert.Equal(new RoutineReport("verified", "showcase-prompt", "3", new(2026, 11, 5, 9, 0, 0, TimeSpan.Zero),
-            "run_1", "resp_1", true, "Ran."), report);
-        Assert.Equal(TimeSpan.Zero, report.ScheduledAtUtc.Offset);
-    }
-
-    [Theory]
     [InlineData("""{"probeId":"0f8fad5b-d9cb-469f-a165-70867728950e","traceId":"4bf92f3577b34da6a3ce929d0e0e4736","spanId":"00f067aa0ba902b7","spanName":"showcase.hosted.trace-probe"}""", true)]
     [InlineData("""{"probeId":"x' or 1==1 //","traceId":"4bf92f3577b34da6a3ce929d0e0e4736","spanId":"00f067aa0ba902b7"}""", false)]
     [InlineData("""{"probeId":"0f8fad5b-d9cb-469f-a165-70867728950e","traceId":"4BF92F3577B34DA6A3CE929D0E0E4736","spanId":"00f067aa0ba902b7"}""", false)]
@@ -122,12 +93,6 @@ public sealed class ReportTests
     }
 
     [Theory]
-    [InlineData("1767225600")]
-    [InlineData("\"2026-01-01T00:00:00.0000000Z\"")]
-    public void ParsesRoutineTimerAsUnixSecondsOrIsoString(string at) =>
-        Assert.Equal(new DateTimeOffset(2026, 1, 1, 0, 0, 0, TimeSpan.Zero), RoutineService.ParseTimer(JsonNode.Parse(at)!));
-
-    [Theory]
     [InlineData("[]", "The run returned no result for this query.")]
     [InlineData("""[{"datasource_item":{"query":"QUERY"},"sample":{"output":[{"role":"assistant","content":[{"type":"text","text":"ok"}]}]},"results":[{"name":"fluency","score":null}]}]""", "The fluency grader returned no score.")]
     public void ReportsUnscoredRowsInsteadOfFailing(string items, string error)
@@ -143,11 +108,4 @@ public sealed class ReportTests
     [InlineData("\"[{\\\"annotations\\\": [], \\\"text\\\": \\\"serialized\\\"}]\"", "serialized")]
     public void ReadsEvaluationSampleText(string content, string expected) =>
         Assert.Equal(expected, EvaluationService.SampleText(JsonNode.Parse(content)));
-
-    [Theory]
-    [InlineData("""{"data":[{"phase":"failed"},{"phase":"completed"}]}""", true)]
-    [InlineData("""{"data":[{"phase":"queued"},{"phase":"failed"}]}""", false)]
-    [InlineData("""{"data":[]}""", false)]
-    public void DetectsFailedLatestRoutineRun(string runs, bool failed) =>
-        Assert.Equal(failed, RoutineService.LatestRunFailed(JsonNode.Parse(runs)!.AsObject()));
 }

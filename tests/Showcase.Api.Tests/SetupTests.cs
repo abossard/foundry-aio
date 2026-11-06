@@ -10,11 +10,10 @@ public sealed class SetupTests
 {
     [Theory]
     [InlineData("prompt-agent", "batch-evaluation")]
-    [InlineData("prompt-agent", "identity-routine")]
     [InlineData("hosted-agent", "hosted-tracing")]
     public async Task DisablesStepsWhoseDependencyIsSkipped(string skipped, string dependent)
     {
-        var others = ShowcaseOptions.SkippableSteps.Where(step => step is not ("batch-evaluation" or "identity-routine" or "hosted-tracing"));
+        var others = ShowcaseOptions.SkippableSteps.Where(step => step is not ("batch-evaluation" or "hosted-tracing"));
         var options = new ShowcaseOptions(new ConfigurationBuilder().AddInMemoryCollection(new Dictionary<string, string?>
         {
             ["SHOWCASE_SKIP_SETUP"] = string.Join(",", others)
@@ -34,7 +33,7 @@ public sealed class SetupTests
         var skills = new FoundrySkillsService(rest, options);
         var hosted = new HostedAgentService(rest, options, skills);
         return new(state, options, new ReadyStore(), new FoundryGateway(rest, options, hosted), new SearchService(rest, options),
-            skills, hosted, new EvaluationService(rest, options), new RoutineService(rest, options),
+            skills, hosted, new EvaluationService(rest, options),
             new HostedTracingService(rest, options, hosted), NullLogger<SetupService>.Instance);
     }
 

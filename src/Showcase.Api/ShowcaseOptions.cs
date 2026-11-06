@@ -3,7 +3,7 @@ namespace Showcase.Api;
 public sealed class ShowcaseOptions(IConfiguration configuration)
 {
     public static readonly string[] SkippableSteps =
-        ["search", "prompt-agent", "mcp", "a2a", "hosted-agent", "managed-skills", "hosted-tracing", "batch-evaluation", "identity-routine"];
+        ["search", "prompt-agent", "mcp", "a2a", "hosted-agent", "managed-skills", "hosted-tracing", "batch-evaluation"];
 
     private readonly HashSet<string> skippedSteps = ParseSkippedSteps(configuration["SHOWCASE_SKIP_SETUP"]);
 

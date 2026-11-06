@@ -8,9 +8,9 @@ A React and ASP.NET Core app for exploring Azure AI Foundry agents and tools, de
 - **Search grounded answers** over a [synthetic catalog](src/Showcase.Api/Catalog.cs) in Azure AI Search ([SearchService.cs](src/Showcase.Api/SearchService.cs)).
 - **MCP tool** and **agent-to-agent** catalog, served by the same app at `/mcp` and `/a2a` ([McpServer.cs](src/Showcase.Api/McpServer.cs), [A2aEndpoint.cs](src/Showcase.Api/A2aEndpoint.cs)).
 - **Hosted agent** running [custom code](src/Showcase.Hosted) in Foundry, with a managed Skill and Toolbox and session notes ([HostedAgentService.cs](src/Showcase.Api/HostedAgentService.cs)).
-- **Reports**: [batch evaluation](src/Showcase.Api/EvaluationService.cs), [one-shot routine](src/Showcase.Api/RoutineService.cs) and [hosted-code tracing](src/Showcase.Api/HostedTracingService.cs).
+- **Reports**: [batch evaluation](src/Showcase.Api/EvaluationService.cs) and [hosted-code tracing](src/Showcase.Api/HostedTracingService.cs).
 
-The app creates its Foundry agents, Search index, evaluation and routine at startup ([SetupService.cs](src/Showcase.Api/SetupService.cs)) and retries failed steps every 30 seconds. `GET /api/health` shows each step's status. Disable steps with comma-separated IDs in `SHOWCASE_SKIP_SETUP`, for example `azd env set SHOWCASE_SKIP_SETUP identity-routine,batch-evaluation`.
+The app creates its Foundry agents, Search index and evaluation at startup ([SetupService.cs](src/Showcase.Api/SetupService.cs)) and retries failed steps every 30 seconds. `GET /api/health` shows each step's status. Disable steps with comma-separated IDs in `SHOWCASE_SKIP_SETUP`, for example `azd env set SHOWCASE_SKIP_SETUP batch-evaluation,hosted-tracing`.
 
 ## Deploy
 

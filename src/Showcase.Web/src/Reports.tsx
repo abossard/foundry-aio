@@ -18,15 +18,6 @@ type HostedTracingReport = {
   observedAtUtc: string;
 };
 
-type IdentityRoutineReport = {
-  targetAgent: string;
-  targetVersionSnapshot: string;
-  scheduledAtUtc: string;
-  runId: string;
-  responseId?: string | null;
-  output: string;
-};
-
 function Report<T>({ capability, path, summary, render }:
   { capability: Capability; path: string; summary: string; render: (report: T) => ReactNode }) {
   const [report, setReport] = useState<T | null>(null);
@@ -89,25 +80,6 @@ export function HostedTracing({ capability }: { capability: Capability }) {
             <dt>Span ID</dt><dd>{report.spanId}</dd>
             <dt>Created (UTC)</dt><dd>{report.createdAtUtc}</dd>
             <dt>Observed (UTC)</dt><dd>{report.observedAtUtc}</dd>
-          </dl>
-        </article>
-      )} />
-  );
-}
-
-export function IdentityRoutine({ capability }: { capability: Capability }) {
-  return (
-    <Report<IdentityRoutineReport> capability={capability} path="/api/identity-routine"
-      summary="One nonrecurring routine ran the prompt agent. Viewing this report does not schedule a run."
-      render={report => (
-        <article className="evaluation-row">
-          <dl>
-            <dt>Target agent</dt><dd>{report.targetAgent}</dd>
-            <dt>Target version snapshot</dt><dd>{report.targetVersionSnapshot}</dd>
-            <dt>Scheduled (UTC)</dt><dd>{report.scheduledAtUtc}</dd>
-            <dt>Run ID</dt><dd>{report.runId}</dd>
-            {report.responseId && <><dt>Response ID</dt><dd>{report.responseId}</dd></>}
-            <dt>Output</dt><dd>{report.output}</dd>
           </dl>
         </article>
       )} />

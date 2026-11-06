@@ -11,10 +11,10 @@ const goals = [
   { title: 'Talk to agents', ids: ['prompt-agent', 'hosted-agent'] },
   { title: 'Use tools and data', ids: ['search-rag', 'mcp-tool', 'a2a-tool'] },
   { title: 'Explore session files', ids: ['hosted-session'] },
-  { title: 'Inspect results', ids: ['batch-evaluation', 'identity-routine', 'hosted-tracing'] },
+  { title: 'Inspect results', ids: ['batch-evaluation', 'hosted-tracing'] },
 ];
 
-export const reportIds = ['batch-evaluation', 'hosted-tracing', 'identity-routine'];
+export const reportIds = ['batch-evaluation', 'hosted-tracing'];
 
 export function groupCapabilities(capabilities: Capability[]) {
   return goals

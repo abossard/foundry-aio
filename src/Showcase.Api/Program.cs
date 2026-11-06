@@ -16,7 +16,6 @@ builder.Services.AddSingleton<IFoundryGateway>(services => services.GetRequiredS
 builder.Services.AddSingleton<FoundrySkillsService>();
 builder.Services.AddSingleton<HostedAgentService>();
 builder.Services.AddSingleton<EvaluationService>();
-builder.Services.AddSingleton<RoutineService>();
 builder.Services.AddSingleton<HostedTracingService>();
 builder.Services.AddSingleton<ConversationService>();
 builder.Services.AddSingleton<SetupState>();
@@ -60,8 +59,6 @@ app.MapGet("/api/evaluation", (SetupState state, EvaluationService evaluation) =
     Report(state, "batch-evaluation", evaluation.Report));
 app.MapGet("/api/hosted-tracing", (SetupState state, HostedTracingService tracing) =>
     Report(state, "hosted-tracing", tracing.Report));
-app.MapGet("/api/identity-routine", (SetupState state, RoutineService routine) =>
-    Report(state, "identity-routine", routine.Report));
 app.MapGet("/api/conversations/{capabilityId}", async (string capabilityId, HttpContext context, SetupState state,
     ConversationService conversations) =>
 {
@@ -100,7 +97,7 @@ static IResult? Validate(HttpContext context, string capabilityId, SetupState st
         return Results.Problem(statusCode: 400, title: "Send X-Visitor-Session as a random UUIDv4.");
     var capability = state.Capabilities().SingleOrDefault(item => item.Id == capabilityId);
     if (capability is null) return Results.Problem(statusCode: 404, title: "Unknown capability.");
-    if (capabilityId is "batch-evaluation" or "hosted-tracing" or "identity-routine")
+    if (capabilityId is "batch-evaluation" or "hosted-tracing")
         return Results.Problem(statusCode: 400, title: "This capability is a read-only report.");
     if (capability.Status != "ready")
         return Results.Problem(statusCode: 503, title: "This capability is not ready.", detail: capability.Error);
